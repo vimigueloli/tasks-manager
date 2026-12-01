@@ -1,70 +1,38 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { AppRoutes } from "@/routes";
-import { getTask } from "@/infra/services/tasks/get-task";
 import { updateTask } from "@/infra/services/tasks/update-task";
 import {
     createTaskFormSchema,
     type CreateTaskFormValues,
 } from "../../../create/CreateTaskForm/hook/scheema";
+import type { Task } from "@/server/modules/Tasks/types";
+import { formatExibitionDate, formatExibitionHours } from "@/utils/dateFormatter";
 
-const useEditTask = () => {
-    const { id } = useParams<{ id: string }>();
+const useEditTask = (task: Task) => {
     const router = useRouter();
-    const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
+    const formatedCreatedDay = formatExibitionDate(task.createdAt)
+    const formatedCreatedHour = formatExibitionHours(task.createdAt)
+
+    const displayCreatredMoment = `Criado ${formatedCreatedDay} às ${formatedCreatedHour}`
 
     const {
         register,
         formState: { errors },
         handleSubmit,
-        reset,
     } = useForm<CreateTaskFormValues>({
         resolver: zodResolver(createTaskFormSchema),
         defaultValues: {
-            title: "",
-            description: "",
+            title: task.title,
+            description: task.description ?? "",
         },
     });
-
-    useEffect(() => {
-        let isCurrent = true;
-
-        const loadTask = async () => {
-            setIsLoading(true);
-
-            try {
-                const { task } = await getTask({ id });
-                if (!isCurrent) return;
-
-                if (!task) {
-                    toast.error("Tarefa não encontrada");
-                    router.replace(AppRoutes.Home);
-                    return;
-                }
-
-                reset({
-                    title: task.title,
-                    description: task.description ?? "",
-                });
-                setIsLoading(false);
-            } catch {
-                if (!isCurrent) return;
-                toast.error("Falha ao carregar tarefa");
-                router.replace(AppRoutes.Home);
-            }
-        };
-
-        void loadTask();
-        return () => {
-            isCurrent = false;
-        };
-    }, [id, reset, router]);
 
     const onSubmit = async (data: CreateTaskFormValues) => {
         setIsSaving(true);
@@ -75,7 +43,7 @@ const useEditTask = () => {
 
         try {
             await updateTask({
-                id,
+                id: task.id,
                 title: data.title,
                 description: data.description ?? "",
             });
@@ -92,8 +60,8 @@ const useEditTask = () => {
         register,
         errors,
         formSubmit: handleSubmit(onSubmit),
-        isLoading,
         isSaving,
+        displayCreatredMoment,
     };
 };
 

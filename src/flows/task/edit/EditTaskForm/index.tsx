@@ -2,19 +2,25 @@
 
 import { Button } from "@/components/Button"
 import { Input } from "@/components/Input"
+import type { Task } from "@/server/modules/Tasks/types"
 import { useEditTask } from "./hook/useEditTask"
 
-const EditTaskForm = () => {
-    const { register, errors, formSubmit, isLoading, isSaving } = useEditTask()
+interface EditTaskFormProps {
+    task: Task;
+}
 
-    if (isLoading) {
-        return <p role="status">Carregando tarefa...</p>
-    }
+const EditTaskForm = ({ task }: EditTaskFormProps) => {
+    const { register, errors, formSubmit, isSaving, displayCreatredMoment } = useEditTask(task)
 
     return (
         <form id='edit-task-form' onSubmit={formSubmit} className='w-full flex justify-center'>
             <div className='max-sm:w-full w-96 flex flex-col gap-8'>
                 <div className='flex-col flex gap-4 max-sm:w-full w-96'>
+                    <div className='w-full'>
+                        <h6 className='text-xs text-artefact-offwhite/75 w-full max-sm:text-center'>
+                            {displayCreatredMoment}
+                        </h6>
+                    </div>
                     <div>
                         <Input
                             {...register("title")}

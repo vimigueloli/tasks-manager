@@ -1,5 +1,9 @@
 import { EditTaskFlow } from "@/flows/task/edit";
 
-export default function EditTaskPage() {
-    return <EditTaskFlow />;
+interface EditTaskPageProps {
+    params: Promise<{ id: string }>;
+}
+
+export default function EditTaskPage({ params }: EditTaskPageProps) {
+    return <EditTaskFlow params={params} />;
 }
