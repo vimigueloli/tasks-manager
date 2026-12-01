@@ -1,19 +1,38 @@
 
 import { Animated } from "@/utils/animation";
-import { ComponentProps } from "react";
+import { ComponentProps, useId } from "react";
 import { cn } from "tailwind-variants";
+import { ErrorSection } from "./styles";
 
-const Input = (props: ComponentProps<'input'>) => {
+interface InputProps extends ComponentProps<'input'> {
+    errorMessage?: string;
+}
+
+const Input = (props: InputProps) => {
+    const errorId = useId();
+    const { className, errorMessage, ...inputProps } = props;
+
     return (
         <div className={cn(
-            'bg-artefact-pink focus-within:bg-artefact-offwhite pb-1 w-min',
+            'group w-full',
             Animated(),
-            props.className
+            className
         )}>
             <input
-                className='bg-artefact-blue px-4 py-2 focus:outline-none'
-                {...props}
+                className='bg-artefact-blue px-4 py-2 focus:outline-none w-full'
+                {...inputProps}
+                aria-invalid={errorMessage ? true : inputProps["aria-invalid"]}
+                aria-describedby={errorMessage
+                    ? [inputProps["aria-describedby"], errorId].filter(Boolean).join(" ")
+                    : inputProps["aria-describedby"]}
             />
+            <div className={cn(
+                ErrorSection({
+                    error: Boolean(errorMessage)
+                })
+            )}>
+                {errorMessage}
+            </div>
         </div>
     )
 }

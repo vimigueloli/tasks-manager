@@ -1,4 +1,4 @@
-// import { Timestamp } from "@/trpc/modules/Tasks/types"
+import { Timestamp } from "@/server/modules/Tasks/types"
 import { formatDate } from "date-fns"
 
 const formatExibitionDate = (date: string) => {
@@ -6,8 +6,7 @@ const formatExibitionDate = (date: string) => {
 }
 
 const createNowTimestamp = () => {
-    return formatDate(new Date(), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
-    // as Timestamp
+    return formatDate(new Date(), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") as Timestamp
 }
 
 export { formatExibitionDate, createNowTimestamp }

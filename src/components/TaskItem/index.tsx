@@ -2,12 +2,21 @@
 import { useState } from "react";
 import { CheckBox, LateralBar } from "./styles";
 import { FaCheck } from "react-icons/fa6";
-import { formatExibitionDate } from "@/app/utils/dateFormatter";
 import { cn } from "tailwind-variants";
-import { Animated } from "@/app/utils/animation";
+import { formatExibitionDate } from "@/utils/dateFormatter";
+import { Animated } from "@/utils/animation";
+import type { TaskItemProps } from "./types";
+import { TaskItemShimmer } from "./TaskItemShimmer";
+import { FiEdit3 } from "react-icons/fi";
+import { FiTrash2 } from "react-icons/fi";
 
-const TaskItem = ({ id, title, description, createdAt }: TaskItemProps) => {
+const TaskItem = ({ loading, title, description, createdAt, onDelete, onEdit }: TaskItemProps) => {
     const [checked, setChecked] = useState(false);
+
+    if (loading) {
+        return <TaskItemShimmer />
+    }
+
     const createdDate = formatExibitionDate(createdAt);
     const titleAreaText = `${title} - ${createdDate}`
 
@@ -29,13 +38,41 @@ const TaskItem = ({ id, title, description, createdAt }: TaskItemProps) => {
                     <h6 className='text-neutral-400 text-xs'> {titleAreaText}</h6 >
                     <p className='text-white'>{description}</p>
                 </div>
-                <div className={cn(
-                    CheckBox({ checked }),
-                    Animated()
-                )}>
-                    {
-                        checked && <FaCheck className='text-artefact-blue' />
-                    }
+                <div className='flex gap-2 items-center'>
+                    <button
+                        type="button"
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            onDelete?.()
+                        }}
+                        className={cn(
+                            'text-artefact-offwhite hover:text-artefact-pink focus:text-artefact-pink cursor-pointer',
+                            Animated()
+                        )}
+                    >
+                        <FiTrash2 size={22} />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            onEdit?.();
+                        }}
+                        className={cn(
+                            'text-artefact-offwhite hover:text-artefact-pink focus:text-artefact-pink cursor-pointer',
+                            Animated()
+                        )}
+                    >
+                        <FiEdit3 size={22} />
+                    </button>
+                    <div className={cn(
+                        CheckBox({ checked }),
+                        Animated()
+                    )}>
+                        {
+                            checked && <FaCheck className='text-artefact-blue' />
+                        }
+                    </div>
                 </div>
             </div >
         </button >
