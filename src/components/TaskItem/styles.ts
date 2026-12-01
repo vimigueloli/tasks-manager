@@ -7,6 +7,9 @@ const LateralBar = tv({
             true: 'bg-artefact-lightblue',
             false: 'bg-artefact-pink'
         }
+    },
+    defaultVariants: {
+        checked: false
     }
 })
 
@@ -17,6 +20,9 @@ const CheckBox = tv({
             true: 'bg-white',
             false: 'bg-transparent'
         }
+    },
+    defaultVariants: {
+        checked: false
     }
 })
 

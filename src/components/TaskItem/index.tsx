@@ -1,7 +1,6 @@
 "use client"
 import { useState } from "react";
-import { CheckBox, LateralBar } from "./styles";
-import { FaCheck } from "react-icons/fa6";
+import { LateralBar } from "./styles";
 import { cn } from "tailwind-variants";
 import { formatExibitionDate } from "@/utils/dateFormatter";
 import { Animated } from "@/utils/animation";
@@ -9,36 +8,40 @@ import type { TaskItemProps } from "./types";
 import { TaskItemShimmer } from "./TaskItemShimmer";
 import { FiEdit3 } from "react-icons/fi";
 import { FiTrash2 } from "react-icons/fi";
+import { useTaskItemFormat } from "./hooks/useITaskItemFormat";
 
 const TaskItem = ({ loading, title, description, createdAt, onDelete, onEdit }: TaskItemProps) => {
-    const [checked, setChecked] = useState(false);
+
+    const { displayDate } = useTaskItemFormat({
+        createdAt,
+        title,
+        description,
+        onDelete,
+        onEdit,
+    })
 
     if (loading) {
         return <TaskItemShimmer />
-    }
-
-    const createdDate = formatExibitionDate(createdAt);
-    const titleAreaText = `${title} - ${createdDate}`
-
-    const handleClick = () => {
-        setChecked(!checked);
     }
 
     return (
         <button
             className={cn(
                 'focus:outline-none focus:border-white',
-                LateralBar({ checked }),
+                LateralBar({ checked: false }),
                 Animated()
             )}
-            onClick={handleClick}
+            onClick={onEdit}
         >
-            <div className='w-full bg-artefact-blue py-2 px-4 flex items-center justify-between'>
-                <div className='w-full text-left'>
-                    <h6 className='text-neutral-400 text-xs'> {titleAreaText}</h6 >
-                    <p className='text-white'>{description}</p>
+            <div className='w-full bg-artefact-blue py-2 px-4 flex items-center gap-16 max-sm:gap-8 justify-between'>
+                <div className='w-full text-left flex flex-col'>
+                    <div className='flex gap-2 items-center max-[400px]:flex-col-reverse max-[400px]:text-left max-[400px]:items-start max-[400px]:gap-0'>
+                        <h6 className='text-xl font-mono'>{title}</h6 >
+                        <p className='text-neutral-400 text-xs'>{displayDate}</p>
+                    </div>
+                    <p className='text-white text-xs'>{description}</p>
                 </div>
-                <div className='flex gap-2 items-center'>
+                <div className='flex gap-2 items-center max-[400px]:flex-col'>
                     <button
                         type="button"
                         onClick={(event) => {
@@ -65,14 +68,6 @@ const TaskItem = ({ loading, title, description, createdAt, onDelete, onEdit }: 
                     >
                         <FiEdit3 size={22} />
                     </button>
-                    <div className={cn(
-                        CheckBox({ checked }),
-                        Animated()
-                    )}>
-                        {
-                            checked && <FaCheck className='text-artefact-blue' />
-                        }
-                    </div>
                 </div>
             </div >
         </button >

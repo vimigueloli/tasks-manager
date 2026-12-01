@@ -1,5 +1,10 @@
 import { EditTaskFlow } from "@/flows/task/edit";
 
-export default function EditTaskPage() {
-    return <EditTaskFlow />;
+interface EditTaskPageProps {
+    params: Promise<{ id: string }>;
+}
+
+export default async function EditTaskPage({ params }: EditTaskPageProps) {
+    const { id } = await params;
+    return <EditTaskFlow id={id} />;
 }

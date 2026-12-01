@@ -16,10 +16,10 @@ const DeleteDialog = () => {
                 aria-labelledby="delete-dialog-title"
                 className="h-48 w-96 max-sm:w-full max-sm:h-full max-w-full bg-artefact-pink pb-1"
             >
-                <div className="flex h-full w-full flex-col justify-between items-center bg-artefact-blue p-8">
-                    <div className='w-full h-full flex items-center justify-center flex-col'>
-                        <FiTrash2 size={48} className='text-artefact-pink'/>
-                        <h2 id="delete-dialog-title">
+                <div className="flex h-full w-full flex-col justify-between items-center bg-artefact-blue p-4">
+                    <div className='w-full h-full flex items-center justify-center flex-col gap-2'>
+                        <FiTrash2 size={32} className='text-artefact-pink' />
+                        <h2 id="delete-dialog-title" className='text-center'>
                             Deseja mesmo deletar esse Item?
                         </h2>
                     </div>
