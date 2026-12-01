@@ -4,7 +4,6 @@ interface EditTaskPageProps {
     params: Promise<{ id: string }>;
 }
 
-export default async function EditTaskPage({ params }: EditTaskPageProps) {
-    const { id } = await params;
-    return <EditTaskFlow id={id} />;
+export default function EditTaskPage({ params }: EditTaskPageProps) {
+    return <EditTaskFlow params={params} />;
 }

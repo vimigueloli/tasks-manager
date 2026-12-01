@@ -1,8 +1,6 @@
 "use client"
-import { useState } from "react";
 import { LateralBar } from "./styles";
 import { cn } from "tailwind-variants";
-import { formatExibitionDate } from "@/utils/dateFormatter";
 import { Animated } from "@/utils/animation";
 import type { TaskItemProps } from "./types";
 import { TaskItemShimmer } from "./TaskItemShimmer";
@@ -13,6 +11,7 @@ import { useTaskItemFormat } from "./hooks/useITaskItemFormat";
 const TaskItem = ({ loading, title, description, createdAt, onDelete, onEdit }: TaskItemProps) => {
 
     const { displayDate } = useTaskItemFormat({
+        loading,
         createdAt,
         title,
         description,

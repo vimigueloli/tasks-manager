@@ -6,7 +6,7 @@ import { EditTaskFlowProps } from "./types"
 import { EditTask } from "./EditTask"
 import { EditFormShimmer } from "./EditFormShimmer"
 
-const EditTaskFlow = ({ id }: EditTaskFlowProps) => {
+const EditTaskFlow = ({ params }: EditTaskFlowProps) => {
     return (
         <div className='w-full h-full max-md:px-8 px-28 py-20 flex flex-col justisy-start gap-8'>
             <div className='max-sm:flex-col gap-4 w-full flex justify-between items-center'>
@@ -22,7 +22,7 @@ const EditTaskFlow = ({ id }: EditTaskFlowProps) => {
 
                 <ErrorBoundary>
                     <Suspense fallback={<EditFormShimmer />}>
-                        <EditTask id={id} />
+                        <EditTask params={params} />
                     </Suspense>
                 </ErrorBoundary>
             </div>

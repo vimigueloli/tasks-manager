@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { EditTaskForm } from "../EditTaskForm";
 import { EditTaskProps } from "./types";
 
-const EditTask = async ({ id }: EditTaskProps) => {
+const EditTask = async ({ params }: EditTaskProps) => {
+    const { id } = await params;
     const { task } = await getTaskDirect({ id });
 
     if (!task) {

@@ -1,6 +1,6 @@
 
 interface EditTaskFlowProps {
-    id: string;
+    params: Promise<{ id: string }>;
 }
 
 export type { EditTaskFlowProps }

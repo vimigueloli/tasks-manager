@@ -1,5 +1,5 @@
 interface EditTaskProps {
-    id: string;
+    params: Promise<{ id: string }>;
 }
 
 export type { EditTaskProps }
