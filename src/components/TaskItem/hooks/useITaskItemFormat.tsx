@@ -1,5 +1,3 @@
-
-import { TaskItemProps } from "../types"
 import { UseTaskItemFormatProps } from "./types";
 import { formatExibitionDate } from "@/utils/dateFormatter";
 
